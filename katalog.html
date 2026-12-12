@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog | Bakery Jwen.co</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="katalog">
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <img src="logo.png" alt="Logo Bakery Jwen.co">
+    <span>Bakery Jwen.co</span>
+  </a>
+  <nav aria-label="Menu utama">
+    <a href="index.html" data-nav="beranda">Beranda</a>
+    <a href="katalog.html" data-nav="katalog" class="aktif">Katalog</a>
+    <a href="keranjang.html" data-nav="keranjang">Keranjang <b id="jumlah-keranjang">0</b></a>
+    <a href="riwayat.html" data-nav="riwayat">Riwayat</a>
+  </nav>
+</header>
+
+<main>
+<section id="katalog">
+    <div class="judul-halaman">
+      <h2>Katalog Produk</h2>
+      <span id="jumlah-hasil" class="muted"></span>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="cari" placeholder="Cari roti atau kue...">
+      <select id="kategori">
+        <option value="Semua">Semua kategori</option>
+        <option value="Roti">Roti</option>
+        <option value="Kue">Kue</option>
+        <option value="Paket">Paket</option>
+      </select>
+      <select id="urut">
+        <option value="default">Urutkan: Default</option>
+        <option value="termurah">Harga terendah</option>
+        <option value="termahal">Harga tertinggi</option>
+        <option value="nama">Nama A-Z</option>
+      </select>
+      <label class="cek"><input type="checkbox" id="hanya-fav"> Hanya favorit ♥</label>
+    </div>
+
+    <div id="grid-katalog" class="ig-grid" aria-live="polite"></div>
+    <p id="kosong" class="kosong" style="display:none">Produk tidak ditemukan. Coba kata kunci lain.</p>
+
+    <section class="ulasan-semua box">
+      <h3>Ulasan Pelanggan</h3>
+      <div id="ulasan-ringkas"></div>
+      <h4>Rata-rata rating per produk</h4>
+      <ul id="ulasan-produk" class="rp-list"></ul>
+      <h4>Semua ulasan</h4>
+      <ul id="ulasan-list" class="ulas-list"></ul>
+    </section>
+  </section>
+
+  
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <p>UAS Pemrograman Web 1 | JENITA DWI NURAINI | 241091700122</p>
+  <p><a href="admin.html">Area admin →</a></p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

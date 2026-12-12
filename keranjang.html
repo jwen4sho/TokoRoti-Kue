@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang | Bakery Jwen.co</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="keranjang">
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <img src="logo.png" alt="Logo Bakery Jwen.co">
+    <span>Bakery Jwen.co</span>
+  </a>
+  <nav aria-label="Menu utama">
+    <a href="index.html" data-nav="beranda">Beranda</a>
+    <a href="katalog.html" data-nav="katalog">Katalog</a>
+    <a href="keranjang.html" data-nav="keranjang" class="aktif">Keranjang <b id="jumlah-keranjang">0</b></a>
+    <a href="riwayat.html" data-nav="riwayat">Riwayat</a>
+  </nav>
+</header>
+
+<main>
+<section id="keranjang">
+    <div class="judul-halaman"><h2>Keranjang Belanja</h2></div>
+
+    <div class="dua-kolom">
+      <div class="box">
+        <div id="isi-keranjang" class="daftar-item"></div>
+      </div>
+
+      <aside class="box ringkasan">
+        <h3>Ringkasan</h3>
+        <div class="baris-ring"><span>Subtotal</span><span id="sub">Rp 0</span></div>
+        <div class="baris-ring" id="diskon-baris" style="display:none"><span>Diskon</span><span id="diskon">− Rp 0</span></div>
+        <div class="baris-ring"><span>Ongkir</span><span id="ongkir">Gratis</span></div>
+        <div class="baris-ring total-ring"><span>Total</span><span id="total">Rp 0</span></div>
+
+        <div class="promo">
+          <input type="text" id="kode-promo" placeholder="Kode promo (JWEN10 / HEMAT5K)">
+          <button type="button" id="btn-promo">Pakai</button>
+        </div>
+        <p id="promo-aktif" class="muted kecil"></p>
+      </aside>
+    </div>
+
+    <form id="form-pesan" class="box form-grid" novalidate>
+      <h3>Data Pemesan</h3>
+      <div class="dua-kolom-form">
+        <label>Nama lengkap
+          <input type="text" id="nama" autocomplete="name">
+          <span class="err" id="err-nama"></span>
+        </label>
+        <label>No. telepon
+          <input type="tel" id="telepon" placeholder="08xxxxxxxxxx">
+          <span class="err" id="err-telepon"></span>
+        </label>
+        <label>Tanggal ambil / kirim
+          <input type="date" id="tanggal">
+          <span class="err" id="err-tanggal"></span>
+        </label>
+        <label>Metode
+          <select id="metode">
+            <option>Ambil di toko</option>
+            <option>Antar ke alamat</option>
+          </select>
+        </label>
+      </div>
+
+      <label id="grup-alamat">Alamat pengantaran
+        <textarea id="alamat" rows="2"></textarea>
+        <span class="err" id="err-alamat"></span>
+      </label>
+
+      <label>Catatan (opsional)
+        <input type="text" id="catatan" placeholder="Contoh: tanpa gula, kue untuk ulang tahun">
+      </label>
+
+      <fieldset class="bayar">
+        <legend>Pembayaran</legend>
+        <label><input type="radio" name="bayar" value="Tunai" checked> Tunai</label>
+        <label><input type="radio" name="bayar" value="QRIS"> QRIS</label>
+      </fieldset>
+
+      <button type="submit" class="tombol">Pesan sekarang</button>
+    </form>
+  </section>
+
+  
+</main>
+<!-- Modal sukses pesan -->
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-kotak">
+    <span class="ikon-besar">🎉</span>
+    <h3>Pesanan berhasil dibuat!</h3>
+    <p id="modal-isi"></p>
+    <a id="wa-link" class="tombol" target="_blank" rel="noopener">Kirim konfirmasi via WhatsApp</a>
+    <div class="aksi-kecil">
+      <a href="riwayat.html" class="tombol ghost-kecil modal-tutup">Lihat pesanan saya</a>
+      <button type="button" class="tombol-kecil ghost-kecil modal-tutup">Tutup</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <p>UAS Pemrograman Web 1 | JENITA DWI NURAINI | 241091700122</p>
+  <p><a href="admin.html">Area admin →</a></p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

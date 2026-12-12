@@ -1,0 +1,171 @@
+/* ===== KHUSUS HALAMAN ADMIN ===== */
+.login-box {
+  max-width: 380px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.login-box h2 { font-size: 1.6rem; margin: 0.4rem 0 0.2rem; }
+.login-box p { margin-bottom: 1.2rem; }
+.login-box form { display: grid; gap: 0.8rem; text-align: left; }
+.login-box button { justify-self: stretch; }
+
+.statistik.stat-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.bar-baris {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) 40px;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.7rem;
+  font-size: 0.92rem;
+}
+
+.bar-baris b { text-align: right; color: var(--butter); }
+
+.bar {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--choco-700);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--butter), var(--strawberry));
+  transition: width 0.4s ease;
+}
+
+.tabel-box { padding: 0.4rem 0.6rem; overflow-x: auto; }
+
+.tabel-box table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.tabel-box th,
+.tabel-box td {
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.93rem;
+  border-bottom: 1px solid var(--choco-600);
+}
+
+.tabel-box th {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  color: var(--butter);
+}
+
+.tabel-box small { color: var(--cream-muted); }
+.tabel-box td:nth-child(3) { color: var(--cream-muted); font-size: 0.9rem; }
+.tabel-box td select { width: auto; }
+.tabel-box tr[data-status="Selesai"] td { opacity: 0.6; }
+
+@media (max-width: 800px) {
+  .statistik.stat-4 { grid-template-columns: 1fr 1fr; }
+  .bar-baris { grid-template-columns: 96px minmax(0, 1fr) 32px; }
+}
+
+/* ===== NAVIGASI TAB ===== */
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.35rem;
+  margin-bottom: 1.4rem;
+  border: 2px dashed var(--choco-600);
+  border-radius: 999px;
+  background: var(--choco-800);
+}
+
+.tab {
+  background: transparent;
+  color: var(--cream-muted);
+  box-shadow: none;
+  padding: 0.5rem 1.1rem;
+}
+
+.tab:hover { background: var(--choco-700); color: var(--cream); transform: none; box-shadow: none; }
+.tab.aktif { background: var(--butter); color: var(--ink); }
+
+/* ===== SEGMEN ===== */
+.segmen {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--choco-600);
+  color: var(--cream-muted);
+}
+
+.segmen.setia { background: var(--mint); color: var(--ink); }
+
+/* ===== MODAL ===== */
+.modal-kotak.lebar {
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  text-align: left;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.modal-head h3 { color: var(--butter); margin: 0; font-size: 1.4rem; }
+
+.tutup {
+  background: var(--choco-600);
+  color: var(--cream);
+  box-shadow: none;
+  padding: 0.2rem 0.7rem;
+}
+
+.modal-kotak label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 700;
+  margin: 0.8rem 0;
+}
+
+.modal-kotak h4 { margin: 1rem 0 0.4rem; color: var(--butter); }
+.modal-kotak .aksi-kecil { justify-content: flex-start; margin: 0.8rem 0; }
+.modal-kotak .detail { margin: 0.8rem 0; gap: 1rem; }
+.modal-kotak .meta { text-align: left; }
+
+.riwayat-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.93rem; }
+.riwayat-list li { padding: 0.45rem 0.6rem; border-radius: 10px; background: var(--choco-900); }
+
+/* ===== STRUK (hanya saat dicetak) ===== */
+#struk { display: none; }
+
+@media print {
+  body * { visibility: hidden; }
+  #struk, #struk * { visibility: visible; }
+  #struk {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 280px;
+    padding: 12px;
+    color: #000;
+    background: #fff;
+    font-family: monospace;
+    font-size: 12px;
+  }
+}

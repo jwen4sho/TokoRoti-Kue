@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Bakery Jwen.co</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="extra.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <img src="logo.png" alt="Logo By Jwen.co">
+    <span>Admin Panel</span>
+  </a>
+  <nav>
+    <a href="#" class="nav-tab aktif" data-tab="tab-dashboard">Dashboard</a>
+    <a href="#" class="nav-tab" data-tab="tab-pesanan">Proses Pesanan</a>
+    <a href="#" class="nav-tab" data-tab="tab-pelanggan">Pelanggan</a>
+    <a href="index.html">← Kembali ke toko</a>
+    <a href="#" id="logout" style="display:none">Keluar</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===== LOGIN ===== -->
+  <section id="login" class="box login-box">
+    <span class="ikon-besar">🔐</span>
+    <h2>Login Admin</h2>
+    <p class="muted kecil">Khusus pemilik toko.</p>
+    <form id="form-login" novalidate>
+      <label>Password
+        <input type="password" id="pass" autocomplete="current-password">
+      </label>
+      <span class="err" id="err-login">Password salah.</span>
+      <button type="submit" class="tombol">Masuk</button>
+    </form>
+  </section>
+
+  <!-- ===== ADMIN ===== -->
+  <section id="dashboard" style="display:none">
+    <div class="tab-nav">
+      <button class="tab aktif" data-tab="tab-dashboard">📊 Dashboard</button>
+      <button class="tab" data-tab="tab-pesanan">🧾 Proses Pesanan</button>
+      <button class="tab" data-tab="tab-pelanggan">👥 Pelanggan</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="tab-dashboard" class="tab-isi">
+      <div class="judul-halaman">
+        <h2>Dashboard Penjualan</h2>
+        <span id="tanggal-admin" class="muted kecil"></span>
+      </div>
+      <div id="stat-admin" class="statistik stat-4"></div>
+      <div class="dua-kolom">
+        <div class="box"><h3>Status pesanan</h3><div id="grafik-status"></div></div>
+        <div class="box"><h3>Produk terlaris</h3><div id="grafik-produk"></div></div>
+      </div>
+    </div>
+
+    <!-- Proses pesanan -->
+    <div id="tab-pesanan" class="tab-isi" style="display:none">
+      <div class="judul-halaman">
+        <h2>Proses Pesanan</h2>
+        <div class="aksi-kecil">
+          <button id="unduh-csv" class="tombol-kecil">Unduh CSV</button>
+          <button id="hapus-semua" class="tombol-kecil ghost-kecil">Hapus semua</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="cari-admin" placeholder="Cari nama, telepon, atau ID pesanan">
+        <select id="filter-status">
+          <option value="Semua">Semua status</option>
+          <option>Diproses</option>
+          <option>Siap diambil</option>
+          <option>Sedang dikirim</option>
+          <option>Selesai</option>
+          <option>Diterima</option>
+          <option>Dibatalkan</option>
+        </select>
+      </div>
+      <div class="box tabel-box">
+        <table>
+          <thead>
+            <tr><th>Pesanan</th><th>Pelanggan</th><th>Item</th><th>Total</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="tabel-pesanan"></tbody>
+        </table>
+      </div>
+      <p id="kosong-admin" class="kosong" style="display:none">Tidak ada pesanan yang cocok.</p>
+    </div>
+
+    <!-- Pelanggan -->
+    <div id="tab-pelanggan" class="tab-isi" style="display:none">
+      <div class="judul-halaman">
+        <h2>Data Pelanggan</h2>
+        <span id="jumlah-pelanggan" class="muted kecil"></span>
+      </div>
+      <div id="stat-pelanggan" class="statistik"></div>
+      <div class="toolbar">
+        <input type="search" id="cari-pelanggan" placeholder="Cari nama atau telepon">
+        <select id="filter-segmen">
+          <option value="Semua">Semua segmen</option>
+          <option>Baru</option>
+          <option>Setia</option>
+        </select>
+      </div>
+      <div class="box tabel-box">
+        <table>
+          <thead>
+            <tr><th>Nama</th><th>Telepon</th><th>Pesanan</th><th>Total belanja</th><th>Terakhir</th><th>Segmen</th><th></th></tr>
+          </thead>
+          <tbody id="tabel-pelanggan"></tbody>
+        </table>
+      </div>
+      <p id="kosong-pelanggan" class="kosong" style="display:none">Belum ada pelanggan.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Modal proses pesanan -->
+<div id="modal-pesanan" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-kotak lebar" id="isi-modal-pesanan"></div>
+</div>
+
+<!-- Modal detail pelanggan -->
+<div id="modal-pelanggan" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-kotak lebar" id="isi-modal-pelanggan"></div>
+</div>
+
+<div id="struk"></div>
+<div id="toast" class="toast"></div>
+
+<footer>
+  <p>Admin Bakery Jwen.co</p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+<script src="admin-pelanggan.js"></script>
+<script src="admin-extra.js"></script>
+</body>
+</html>

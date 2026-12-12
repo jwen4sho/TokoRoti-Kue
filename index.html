@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda | Bakery Jwen.co</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extra.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="beranda">
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <img src="logo.png" alt="Logo Bakery Jwen.co">
+    <span>Bakery Jwen.co</span>
+  </a>
+  <nav aria-label="Menu utama">
+    <a href="index.html" data-nav="beranda" class="aktif">Beranda</a>
+    <a href="katalog.html" data-nav="katalog">Katalog</a>
+    <a href="keranjang.html" data-nav="keranjang">Keranjang <b id="jumlah-keranjang">0</b></a>
+    <a href="riwayat.html" data-nav="riwayat">Riwayat</a>
+  </nav>
+</header>
+
+<main>
+<section id="beranda">
+    <div class="hero">
+      <div class="hero-teks">
+        <span class="chip">Dipanggang setiap pagi</span>
+        <h1>Roti hangat dan kue manis, <em>langsung dari dapur</em></h1>
+        <p>Pilih menu favoritmu, atur varian dan jumlahnya, lalu pesan untuk diambil di toko atau diantar ke alamatmu.</p>
+        <div class="aksi">
+          <a href="katalog.html" class="tombol">Lihat katalog</a>
+          <a href="keranjang.html" class="tombol ghost">Buka keranjang</a>
+        </div>
+      </div>
+      <img src="logo.png" alt="By Jwen.co" class="hero-logo">
+    </div>
+
+    <div class="statistik">
+      <div><b>6</b><span>Menu pilihan</span></div>
+      <div><b>08.00</b><span>Dipanggang tiap pagi</span></div>
+      <div><b>2</b><span>Ambil di toko atau antar</span></div>
+    </div>
+
+    <h2 class="judul-seksi">Menu Pilihan</h2>
+    <div id="favorit-beranda" class="baris-satu"></div>
+
+    <h2 class="judul-seksi">Paket Hemat</h2>
+    <div id="paket-beranda" class="baris-satu"></div>
+
+    <h2 class="judul-seksi">Kenapa pesan di sini?</h2>
+    <div class="fitur">
+      <article class="box"><span class="ikon">🥐</span><h3>Segar setiap hari</h3><p>Setiap roti dan kue dipanggang pagi hari supaya selalu segar saat sampai di tanganmu.</p></article>
+      <article class="box"><span class="ikon">🎀</span><h3>Pilih varian favorit</h3><p>Harga di setiap kartu menyesuaikan varian yang kamu pilih, dari rasa sampai ukuran.</p></article>
+      <article class="box"><span class="ikon">🛵</span><h3>Ambil atau antar</h3><p>Ambil di toko tanpa ongkir, atau minta diantar dengan ongkir flat Rp 5.000.</p></article>
+    </div>
+  </section>
+
+  
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <p>UAS Pemrograman Web 1 | JENITA DWI NURAINI | 241091700122</p>
+  <p><a href="admin.html">Area admin →</a></p>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
